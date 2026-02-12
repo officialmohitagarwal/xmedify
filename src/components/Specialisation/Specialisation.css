@@ -1,0 +1,40 @@
+.specialisation {
+    background: var(--light-bg);
+
+}
+
+.specialisation h2 {
+  text-align: center;
+  font-size: 2rem;
+  color: var(--heading);
+  margin-bottom: 50px;
+}
+
+.sp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 30px;
+}
+
+.sp-card {
+  background: white;
+  padding: 25px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  text-align: center;
+  transition: 0.3s;
+}
+
+.sp-card:hover {
+  transform: translateY(-6px);
+}
+
+.sp-card img {
+  height: 60px;
+  margin-bottom: 15px;
+}
+
+.sp-card p {
+  font-weight: 600;
+  color: var(--heading);
+}

@@ -1,0 +1,13 @@
+.offers {
+  padding: 60px 0;
+}
+
+.offers img {
+  width: 100%;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.offers-section {
+  margin-top: 140px; /* this fixes the overlap */
+}

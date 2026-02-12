@@ -1,0 +1,85 @@
+.blog-section {
+  background: white;
+}
+
+/* Title */
+.blog-subtitle {
+  text-align: center;
+  color: var(--primary);
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.blog-heading {
+  text-align: center;
+  font-size: 2.5rem;
+  color: var(--heading);
+  margin-bottom: 60px;
+}
+
+/* Grid */
+.blog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 30px;
+}
+
+/* Card */
+.blog-card {
+  background: white;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: 0.3s;
+}
+
+.blog-card:hover {
+  transform: translateY(-6px);
+}
+
+.blog-image {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+/* Content */
+.blog-content {
+  padding: 20px;
+}
+
+.blog-meta {
+  color: #777;
+  font-size: 0.9rem;
+  margin-bottom: 15px;
+}
+
+.blog-meta span {
+  margin: 0 8px;
+}
+
+.blog-title {
+  font-size: 1.1rem;
+  color: var(--heading);
+  margin-bottom: 20px;
+  line-height: 1.4;
+}
+
+/* Author */
+.blog-author {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.blog-author img {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.blog-author span {
+  font-weight: 500;
+  color: var(--heading);
+}

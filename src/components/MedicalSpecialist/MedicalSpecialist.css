@@ -1,0 +1,58 @@
+.specialist-section {
+  background: #f6f9fc;
+}
+
+.specialist-heading {
+  text-align: center;
+  font-size: 2.5rem;
+  color: var(--heading);
+  margin-bottom: 60px;
+}
+
+/* Card */
+.specialist-card {
+  text-align: center;
+  padding-bottom: 30px;
+}
+
+/* Blue Arch Background */
+.card-image-wrapper {
+  background: linear-gradient(180deg, #a6d4f5, #2aa8ff);
+  border-radius: 200px 200px 0 0;
+  padding: 30px 20px 0 20px;
+  box-shadow: var(--shadow);
+  height: 360px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.card-image-wrapper img {
+  max-height: 330px;
+  object-fit: contain;
+}
+
+/* Text */
+.specialist-card h3 {
+  margin-top: 20px;
+  font-size: 1.2rem;
+  color: var(--heading);
+}
+
+.specialist-card p {
+  color: var(--primary);
+  font-weight: 500;
+  margin-top: 5px;
+}
+
+/* Swiper Pagination Styling */
+.swiper-pagination-bullet {
+  background: #b0c4de;
+  opacity: 1;
+}
+
+.swiper-pagination-bullet-active {
+  background: var(--primary);
+  width: 12px;
+  height: 12px;
+}

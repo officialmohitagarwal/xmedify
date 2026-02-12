@@ -1,0 +1,425 @@
+mohitagarwal@MOHITs-MacBook-Air XMEDIFY % tree -I "node_modules"
+.
+├── eslint.config.js
+├── index.html
+├── package-lock.json
+├── package.json
+├── public
+│   └── vite.svg
+├── README.md
+├── src
+│   ├── App.css
+│   ├── App.jsx
+│   ├── assets
+│   │   ├── Ambulance.png
+│   │   ├── Blood Sample.png
+│   │   ├── Capsule.png
+│   │   ├── doc1.png
+│   │   ├── doc2.png
+│   │   ├── doc3.png
+│   │   ├── Doctor.png
+│   │   ├── Drugstore (1).png
+│   │   ├── Drugstore.png
+│   │   ├── Heart Rate Monitor.png
+│   │   ├── Heart Rate.png
+│   │   ├── hero_image.png
+│   │   ├── Hospital.png
+│   │   ├── Immune.png
+│   │   ├── logo.png
+│   │   ├── patient_caring.png
+│   │   ├── patientCaring1.png
+│   │   ├── patientCaring2.png
+│   │   ├── react.svg
+│   │   ├── specialistion_Drugstore.png
+│   │   ├── Stethoscope.png
+│   │   ├── swiperImage1.png
+│   │   ├── swiperImage2.png
+│   │   ├── swiperImage3.png
+│   │   ├── tick.png
+│   │   └── X-Ray.png
+│   ├── components
+│   │   ├── Hero
+│   │   │   ├── Hero.css
+│   │   │   └── Hero.jsx
+│   │   ├── Navbar
+│   │   │   ├── Navbar.css
+│   │   │   └── Navbar.jsx
+│   │   ├── Offers
+│   │   │   ├── Offers.css
+│   │   │   └── Offers.jsx
+│   │   ├── PatientCaring
+│   │   │   ├── PatientCaring.css
+│   │   │   └── PatientCaring.jsx
+│   │   ├── Specialisation
+│   │   │   ├── Specialisation.css
+│   │   │   └── Specialisation.jsx
+│   │   └── TopInfo
+│   │       ├── TopInfo.css
+│   │       └── TopInfo.jsx
+│   ├── index.css
+│   └── main.jsx
+└── vite.config.js
+
+App.jsx
+
+import React from 'react'
+import "./App.css"
+import TopInfo from './components/TopInfo/TopInfo'
+import Navbar from './components/Navbar/Navbar'
+import Hero from './components/Hero/Hero'
+import Offers from './components/Offers/Offers'
+import Specialisation from './components/Specialisation/Specialisation'
+import PatientCaring from './components/PatientCaring/PatientCaring'
+const App = () => {
+  return (
+    <div>
+      <TopInfo />
+      <Navbar />
+      <Hero />
+      <Offers />
+      <Specialisation />
+      <PatientCaring />
+
+
+
+
+    </div>
+  )
+}
+
+export default App
+
+
+App.css
+*{
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+Navbar.jsx
+import React from 'react'
+import "./Navbar.css"
+const Navbar = () => {
+  return (
+    <div>
+        <nav>
+            <div className="navLogo">
+              <img src="../src/assets/logo.png" alt="medify_logo" />
+      </div>
+
+      <div className="navLinks">
+        <a href="#">Find Doctors</a>
+        <a href="#">Hospitals</a>
+        <a href="#">Medicines</a>
+        <a href="#">Surgeries</a>
+        <a href="#">Software for Provider</a>
+        <a href="#">Facilities</a>
+      </div>
+
+      <div className="bookingBtn">
+        <button>My Bookings</button>
+      </div>
+
+        </nav>
+      
+    </div>
+  )
+}
+
+export default Navbar
+
+
+Navbar.css
+nav{
+    height: 100px;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px;
+    background-image: linear-gradient(#E7F0FF,#E8F1FF78);
+}
+
+.navLogo img{
+    height: 40px;
+}
+
+.navLinks a{
+    text-decoration: none;
+    padding: 20px;
+    font-size: 1.2rem;
+    font-family: sans-serif;
+    color: black;
+}
+
+.bookingBtn button{
+    height: 50px;
+    width: 120px;
+    background-color: #2AA8FF;
+    border-radius: 10px;
+    color: white;
+    font-size: 1rem;
+    font-weight: bold;
+    font-family: sans-serif;
+    border: none;
+}
+.bookingBtn button:hover{
+    cursor: pointer;
+    background-color: #1b7fc6;
+}
+
+
+TopInfo.jsx
+import React from 'react'
+import "./TopInfo.css"
+const TopInfo = () => {
+  return (
+    <div className='topInfo'>
+      <p> The health and well-being of our patients and their health care team will always be our priority, so we follow the best practices for cleanliness.</p>
+    </div>
+  )
+}
+
+export default TopInfo
+
+TopInfo.css
+.topInfo{
+    height: 40px;
+    width: 100%;
+    background-color:#2AA7FF;
+    color: white;
+    text-align: center;
+    padding: 10px;
+}
+.topInfo p{
+    font-family: sans-serif;
+}
+
+Hero.jsx
+import React from 'react'
+import "./Hero.css"
+const Hero = () => {
+  return (
+    <div className='hero'>
+      <div className='heroLeft'>
+            <h2>Skip the travel! Find Online</h2>
+            <h1>Medical <span style={{color:'#2AA8FF'}}>Centres</span> </h1>
+            <p>Connect instantly with a 24x7 specialist or choose to <br /> video visit a particular doctor.</p>
+            <button className='findCentres'>Find Centres</button>
+      </div>
+      <div className="heroRight">
+       <img src="src/assets/hero_image.png" alt="hero_img" />
+      </div>
+    </div>
+  )
+}
+
+export default Hero
+
+Hero.css
+.hero{
+    height: 80vh;
+    width: 100%;
+    background-image: linear-gradient(#E7F0FF,#E8F1FF78);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 30px;
+}
+
+
+.heroLeft h2 {
+    font-family: sans-serif;
+    font-size: 2.5rem;
+    margin-left: 40px;
+    margin-top: -40px;
+    padding: 10px;
+
+}
+.heroLeft h1 {
+    font-family: sans-serif;
+    font-size: 3.5rem;
+    margin-left: 40px;
+    padding: 10px;
+    
+
+}
+
+.heroLeft p{
+     font-family: sans-serif;
+    font-size: 1.2rem;
+    margin-left: 40px;
+    line-height: 30px;
+    padding: 10px;
+}
+.findCentres{
+    height: 50px;
+    width: 130px;
+    background-color: #2AA8FF;
+    border-radius: 10px;
+    color: white;
+    font-size: 1rem;
+    font-weight: bold;
+    font-family: sans-serif;
+    border: none;
+    margin-left: 40px;
+    padding: 10px;
+}
+
+.findCentres:hover{
+    cursor: pointer;
+    background-color: #1b7fc6;
+}
+
+.heroRight img{
+    height: 800px;
+    
+}
+
+Offers.jsx
+import React from 'react'
+import "./Offers.css"
+const Offers = () => {
+  return (
+    <div>
+        <div className="offers">
+            <img src="src/assets/swiperImage1.png" alt="offer_img" />
+            <img src="src/assets/swiperImage2.png" alt="offer_img" />
+            <img src="src/assets/swiperImage3.png" alt="offer_img" />
+        </div>
+    </div>
+  )
+}
+
+export default Offers
+
+
+Offers.css
+.offers{
+    margin: 50px;
+    display: flex;
+    justify-content: space-evenly;
+}
+
+PatientCaring.jsx
+import React from 'react'
+import "./PatientCaring.css"
+const PatientCaring = () => {
+  return (
+    <div>
+      <div className="patientCaring">
+        <div className="pcLeft">
+
+            <img src="src/assets/patient_caring.png" alt="pc" />
+        </div>
+        <div className="pcRight">
+            <p>HELPING PATIENTS FROM AROUND THE GLOBE!!</p>
+            <h1>Patient <span style={{color: '#2AA7FF'}}>Caring</span></h1>
+            <h3>Our goal is to deliver quality of care in a courteous, respectful, 
+                <br />and compassionate manner. We hope you will allow us to care for you 
+                <br />
+                and strive to be the first and best choice for healthcare.</h3>
+
+        </div>
+      </div>
+
+    </div>
+  )
+}
+
+export default PatientCaring
+
+PatientCaring.css
+.patientCaring{
+    height: 80vh;
+    border: 2px solid yellow;
+    background-image: linear-gradient(#E7F0FF,#E8F1FF78);
+    padding: 20px;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+}
+
+.pcRight{
+    height: 500px;
+    padding: 30px;
+}
+
+.pcRight p{
+    font-family: sans-serif;
+    color:#2AA7FF;
+    padding: 20px;
+}
+
+.pcRight h1{
+    font-family: sans-serif;
+    color: #1B3C74;
+    font-size: 3rem;
+    padding: 20px;
+
+    
+
+}
+.pcRight h3{
+    font-family: sans-serif;
+    font-weight: lighter;
+    padding: 20px;
+
+}
+
+
+
+Specialisation.jsx
+import React from 'react'
+import "./Specialisation.css"
+
+const Specialisation = () => {
+  return (
+    <div>
+      <div className="specialisation">
+        <h1>Find by Specialisation</h1>
+
+        <div className="specilisationCards">
+            <div className="spCard">
+                <img src="src/assets/specialistion_Drugstore.png" alt="hospital" />
+                <p>Hospital</p>
+            </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+export default Specialisation
+
+Specialisation.css
+.specialisation{
+    height: 70vh;
+    border: 2px solid red;
+    background-image: linear-gradient(#E7F0FF,#E8F1FF78);
+    padding: 20px;
+   
+}
+
+.specialisation h1{
+    font-family: sans-serif;
+    color: #1B3C74;
+    font-size: 3rem;
+    text-align: center;
+
+}
+
+.specilisationCards{
+    height: 30vw;
+    width: 80vw;
+    border: 2px solid orange;
+   
+
+}
+.spCard{
+    height: 110px;
+    width: 110px;
+    border: 2px solid green;
+    background-color: whitesmoke;
+}
