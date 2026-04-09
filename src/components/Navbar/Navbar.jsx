@@ -12,9 +12,9 @@ const Navbar = () => {
         </Link>
 
         <div className="nav-links">
-          <Link to="/">Find Doctors</Link>
-          <Link to="/search">Hospitals</Link>
-          <Link to="/search">Medicines</Link>
+          <Link to="#">Find Doctors</Link>
+          <Link to="#">Hospitals</Link>
+          <Link to="#">Medicines</Link>
         </div>
 
         <Link to="/my-bookings">

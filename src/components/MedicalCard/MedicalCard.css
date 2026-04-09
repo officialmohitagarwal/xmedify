@@ -1,0 +1,93 @@
+.medical-card {
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+  margin-bottom: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  flex-wrap: wrap; /* ✅ IMPORTANT */
+}
+
+/* LEFT CONTENT */
+.medical-info {
+  flex: 1;
+  min-width: 200px;
+}
+
+.medical-info h3 {
+  font-size: 1.2rem;
+  margin-bottom: 8px;
+}
+
+.medical-info p {
+  color: #666;
+}
+
+/* BUTTON */
+.book-btn {
+  background: linear-gradient(135deg, #2AA8FF, #1b7fc6);
+  color: white;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* BOOKING SECTION */
+.booking-section {
+  width: 100%;
+  margin-top: 15px;
+  border-top: 1px solid #eee;
+  padding-top: 15px;
+}
+
+/* DATE + TIME */
+.date-section,
+.time-section {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+/* BUTTONS */
+.booking-section button {
+  padding: 8px 14px;
+  border-radius: 20px;
+  border: 1px solid #2AA8FF;
+  background: white;
+  color: #2AA8FF;
+  cursor: pointer;
+}
+
+.booking-section button.active {
+  background: #2AA8FF;
+  color: white;
+}
+
+/* CONFIRM BUTTON */
+.confirm-btn {
+  margin-top: 10px;
+  background: #1b7fc6;
+  color: white;
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: none;
+}
+
+/* 📱 MOBILE */
+@media (max-width: 768px) {
+  .medical-card {
+    flex-direction: column; /* ✅ STACK */
+  }
+
+  .book-btn {
+    width: 100%;
+  }
+}

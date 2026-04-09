@@ -1,0 +1,42 @@
+.bookings-title {
+  margin-bottom: 30px;
+}
+
+.bookings-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.booking-card {
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.booking-left h3 {
+  margin-bottom: 8px;
+}
+
+.booking-left p {
+  color: #6b7280;
+}
+
+.booking-right {
+  text-align: right;
+}
+
+.booking-date {
+  font-weight: 600;
+  color: #2AA8FF;
+}
+
+.booking-time {
+  font-size: 14px;
+  color: #555;
+}

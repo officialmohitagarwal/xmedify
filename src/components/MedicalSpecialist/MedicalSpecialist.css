@@ -12,40 +12,39 @@
 /* Card */
 .specialist-card {
   text-align: center;
-  padding-bottom: 30px;
+  padding-bottom: 20px;
 }
 
-/* Blue Arch Background */
+/* FIXED CARD */
 .card-image-wrapper {
   background: linear-gradient(180deg, #a6d4f5, #2aa8ff);
   border-radius: 200px 200px 0 0;
-  padding: 30px 20px 0 20px;
+  padding: 20px;
   box-shadow: var(--shadow);
-  height: 360px;
+  height: 250px; /* ✅ fixed */
   display: flex;
   align-items: flex-end;
   justify-content: center;
 }
 
 .card-image-wrapper img {
-  max-height: 330px;
+  max-height: 180px;
   object-fit: contain;
 }
 
 /* Text */
 .specialist-card h3 {
-  margin-top: 20px;
-  font-size: 1.2rem;
+  margin-top: 15px;
+  font-size: 1.1rem;
   color: var(--heading);
 }
 
 .specialist-card p {
   color: var(--primary);
   font-weight: 500;
-  margin-top: 5px;
 }
 
-/* Swiper Pagination Styling */
+/* Pagination */
 .swiper-pagination-bullet {
   background: #b0c4de;
   opacity: 1;
@@ -53,6 +52,28 @@
 
 .swiper-pagination-bullet-active {
   background: var(--primary);
-  width: 12px;
-  height: 12px;
+}
+
+/* 📱 MOBILE */
+@media (max-width: 768px) {
+  .specialist-heading {
+    font-size: 1.8rem;
+  }
+
+  .card-image-wrapper {
+    height: 200px;
+    padding: 15px;
+  }
+
+  .card-image-wrapper img {
+    max-height: 140px;
+  }
+
+  .specialist-card h3 {
+    font-size: 1rem;
+  }
+
+  .specialist-card p {
+    font-size: 0.9rem;
+  }
 }

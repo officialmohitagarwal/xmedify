@@ -1,75 +1,123 @@
-import { useState } from "react";
-import { FaSearch } from "react-icons/fa";
+import { useEffect, useState } from "react";
 
-const HeroSearchBox = ({ setHospitals }) => {
-  const [stateName, setStateName] = useState("");
-  const [cityName, setCityName] = useState("");
-  const [loading, setLoading] = useState(false);
+const HeroSearchBox = ({ onSearch }) => {
+  const [states, setStates] = useState([]);
+  const [cities, setCities] = useState([]);
+  const [selectedState, setSelectedState] = useState("");
+  const [selectedCity, setSelectedCity] = useState("");
+  const [showStates, setShowStates] = useState(false);
+  const [showCities, setShowCities] = useState(false);
 
-  const handleSearch = async () => {
-    if (!stateName || !cityName) {
-      alert("Please enter both State and City");
-      return;
-    }
+  const [loadingStates, setLoadingStates] = useState(false);
+  const [loadingCities, setLoadingCities] = useState(false);
+  const [loadingSearch, setLoadingSearch] = useState(false);
 
-    try {
-      setLoading(true);
+  useEffect(() => {
+    setLoadingStates(true);
 
-      console.log("Searching for:", stateName, cityName);
+    fetch("https://meddata-backend.onrender.com/states")
+      .then((res) => res.json())
+      .then((data) => {
+        setStates(data);
+        setLoadingStates(false);
+      });
+  }, []);
 
-      const response = await fetch(
-        `https://meddata-backend.onrender.com/data?state=${stateName}&city=${cityName}`
-      );
+  useEffect(() => {
+    if (!selectedState) return;
 
-      if (!response.ok) {
-        throw new Error("Failed to fetch data");
-      }
+    setLoadingCities(true);
 
-      const data = await response.json();
-
-      console.log("API Response:", data);
-
-      setHospitals(data); // send data to parent
-
-    } catch (error) {
-      console.error(error);
-      alert("Failed to fetch data");
-    } finally {
-      setLoading(false);
-    }
-  };
+    fetch(`https://meddata-backend.onrender.com/cities/${selectedState}`)
+      .then((res) => res.json())
+      .then((data) => {
+        setCities(data);
+        setLoadingCities(false);
+      });
+  }, [selectedState]);
 
   return (
-    <div className="search-box">
-      <div className="search-inputs">
-        <div className="input-group">
-          <FaSearch />
-          <input
-            type="text"
-            placeholder="State"
-            value={stateName}
-            onChange={(e) => setStateName(e.target.value)}
-          />
-        </div>
+    <div className="hero-search-wrapper">
+      <div className="container">
+        <div className="search-card">
 
-        <div className="input-group">
-          <FaSearch />
-          <input
-            type="text"
-            placeholder="City"
-            value={cityName}
-            onChange={(e) => setCityName(e.target.value)}
-          />
-        </div>
+          <div className="dropdown-group">
 
-        <button
-          className="search-btn"
-          onClick={handleSearch}
-          disabled={loading}
-        >
-          <FaSearch />
-          {loading ? "Loading..." : "Search"}
-        </button>
+            {/* STATE */}
+            <div className="dropdown">
+              <p onClick={() => setShowStates(!showStates)}>
+                {selectedState || "Select State"}
+              </p>
+
+              {showStates && (
+                <ul className="dropdown-list">
+                  {loadingStates ? (
+                    <li className="loading-item">
+                      <div className="spinner"></div>
+                    </li>
+                  ) : (
+                    states.map((state) => (
+                      <li
+                        key={state}
+                        onClick={() => {
+                          setSelectedState(state);
+                          setSelectedCity("");
+                          setShowStates(false);
+                        }}
+                      >
+                        {state}
+                      </li>
+                    ))
+                  )}
+                </ul>
+              )}
+            </div>
+
+            {/* CITY */}
+            <div className="dropdown">
+              <p onClick={() => setShowCities(!showCities)}>
+                {selectedCity || "Select City"}
+              </p>
+
+              {showCities && (
+                <ul className="dropdown-list">
+                  {loadingCities ? (
+                    <li className="loading-item">
+                      <div className="spinner"></div>
+                    </li>
+                  ) : (
+                    cities.map((city) => (
+                      <li
+                        key={city}
+                        onClick={() => {
+                          setSelectedCity(city);
+                          setShowCities(false);
+                        }}
+                      >
+                        {city}
+                      </li>
+                    ))
+                  )}
+                </ul>
+              )}
+            </div>
+
+            {/* SEARCH */}
+            <button
+              className="search-btn"
+              disabled={!selectedState || !selectedCity || loadingSearch}
+              onClick={async () => {
+                setLoadingSearch(true);
+                await onSearch(selectedState, selectedCity);
+                setLoadingSearch(false);
+              }}
+            >
+              {loadingSearch ? <div className="spinner"></div> : "Search"}
+            </button>
+
+          </div>
+
+        </div>
       </div>
     </div>
   );

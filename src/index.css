@@ -1,3 +1,11 @@
+* {
+  min-width: 0;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
 :root {
   --primary: #2AA8FF;
   --primary-dark: #1b7fc6;
@@ -77,4 +85,54 @@ body {
 .card-right {
   display: flex;
   align-items: center;
+}
+/* Make full height layout */
+html, body, #root {
+  height: 100%;
+  margin: 0;
+}
+
+/* App layout */
+.app-wrapper {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Content grows */
+.main-content {
+  flex: 1;
+}
+
+/*  Spinner (visible + smooth) */
+.spinner {
+  width: 22px;
+  height: 22px;
+  border: 3px solid rgba(0,0,0,0.1);
+  border-top: 3px solid #2AA8FF;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+/* Animation */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Dropdown loader */
+.loading-item {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 12px;
+}
+
+/* Button fix */
+.search-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
 }

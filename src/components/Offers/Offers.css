@@ -9,5 +9,5 @@
 }
 
 .offers-section {
-  margin-top: 140px; /* this fixes the overlap */
+  margin-top: 80px; /* ✅ reduced */
 }

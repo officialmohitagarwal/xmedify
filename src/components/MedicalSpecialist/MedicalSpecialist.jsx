@@ -26,14 +26,15 @@ const MedicalSpecialist = () => {
         <Swiper
           modules={[Pagination]}
           pagination={{ clickable: true }}
-          spaceBetween={30}
+          spaceBetween={20}
           slidesPerView={3}
           breakpoints={{
-            992: { slidesPerView: 3 },
-            768: { slidesPerView: 2 },
+            0: { slidesPerView: 1 },   
             480: { slidesPerView: 1 },
-          }}
-        >
+            768: { slidesPerView: 2 },
+            992: { slidesPerView: 3 },
+    }}
+    >
           {doctors.map((doc, index) => (
             <SwiperSlide key={index}>
               <SpecialistCard
